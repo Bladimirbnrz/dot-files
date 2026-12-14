@@ -1,3 +1,17 @@
+local function expand_braces(str)
+  local count = 0
+  local result = str:gsub("{}", function()
+    count = count + 1
+    return "{$" .. count .. "}"
+  end)
+
+  if count > 0 then
+    result = result .. "$0"
+  end
+  result = result:gsub("\\", "")
+  return result
+end
+
 return {
   'saghen/blink.cmp',
   lazy = false,
@@ -9,11 +23,11 @@ return {
     { 'L3MON4D3/LuaSnip', version = 'v2.*' },
     {
       "micangl/cmp-vimtex",
-      ft = { "latex" },
+      ft = { "tex" },
       dependencies = {
         {
           "saghen/blink.compat",
-          ft = "latex",
+          ft = "tex",
           version = "*",
           lazy = true,
           opts = {},
@@ -108,20 +122,6 @@ return {
             -- LaTeX
 
             if ft == "tex" then
-              local function expand_braces(str)
-                local count = 0
-                local result = str:gsub("{}", function()
-                  count = count + 1
-                  return "{$" .. count .. "}"
-                end)
-
-                if count > 0 then
-                  result = result .. "$0"
-                end
-                result = result:gsub("\\", "")
-                return result
-              end
-
               for _, item in ipairs(items) do
                 if item.kind == kinds.Function then
                   if item.detail then

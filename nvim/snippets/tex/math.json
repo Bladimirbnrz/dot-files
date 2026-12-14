@@ -44,6 +44,11 @@
         "body": ["\\sqrt[${1:1}]{$2}$0"],
         "description": "n-th Root"
     },
+    "singleLim": {
+        "prefix": ["slim"],
+        "body": ["\\lim_{${1:x} \\to ${2:a}} ${3:f}($1) $0"],
+        "description": "description"
+    },
     "boxed": {
         "prefix": ["\\boxed"],
         "body": ["\\boxed{$1}$0"],
