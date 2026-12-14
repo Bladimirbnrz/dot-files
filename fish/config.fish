@@ -74,12 +74,15 @@ if status is-interactive
   # alias v='nvim'
   alias v='openNvim'
   alias act='source .venv/bin/activate.fish'
-  alias venvCreate='python3 -m venv venv'
+  alias venvCreate='python3 -m venv .venv'
   alias dact='deactivate'
   alias venvInstall='pip install --no-index --find-links=~/.py_packages/'
 end
 
 zoxide init fish | source
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/barron/.local/bin" $PATH
 
 # if not set -q TMUX
 #   exec tmux
