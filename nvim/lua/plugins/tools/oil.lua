@@ -9,14 +9,12 @@ return {
     "nvim-tree/nvim-web-devicons",
   },
   config = function()
-    vim.o.splitright = true
-
     require("oil").setup({
       default_file_explorer = true,
 
       keymaps = {
-        ["°"] = { "actions.select", opts = { horizontal = true }, desc = "Open in vertical split" },
-        ["|"] = { "actions.select", opts = { vertical = true }, desc = "Open in horizontal split" },
+        ["°"] = { "actions.select", opts = { horizontal = true }, desc = "Open in horizontal split" },
+        ["|"] = { "actions.select", opts = { vertical = true }, desc = "Open in vertical split" },
 
         -- Quick quit
         ["q"] = "actions.close",
@@ -58,16 +56,17 @@ return {
     -- Custom autocmds for Oil
     vim.api.nvim_create_autocmd("FileType", {
       pattern = "oil",
-      callback = function()
+      callback = function(ev)
         -- Set local options for oil buffers
         vim.opt_local.colorcolumn = ""
         vim.opt_local.signcolumn = "no"
 
         -- Auto-save when leaving oil buffer with changes
-        local oil_leave_group = vim.api.nvim_create_augroup("OilAutoSave", { clear = true })
+        local oil_leave_group = vim.api.nvim_create_augroup("OilAutoSave", { clear = false })
+        vim.api.nvim_clear_autocmds({ group = oil_leave_group, buffer = ev.buf })
         vim.api.nvim_create_autocmd("BufLeave", {
           group = oil_leave_group,
-          buffer = 0,
+          buffer = ev.buf,
           callback = function()
             if vim.bo.modified then
               vim.cmd("silent! write")

@@ -1,19 +1,4 @@
-local capabilities = require("blink.cmp").get_lsp_capabilities()
-
-vim.lsp.config("*", {
-  capabilities = capabilities,
-  flags = {
-    debounce_text_changes = 150,
-  },
-})
-
--- to avoid conflicts between pyright and ruff
-vim.lsp.config("ruff", {
-  on_attach = function(client)
-    client.server_capabilities.documentFormattingProvider = false
-  end,
-})
-
+-- Capabilities from blink.cmp are set automatically by the plugin (vim.lsp.config("*"))
 
 local group = vim.api.nvim_create_augroup("user-lsp-attach", { clear = true })
 
@@ -43,17 +28,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
--- Format on save
+-- Format on save (only when some attached server can format)
 vim.api.nvim_create_autocmd("BufWritePre", {
+  group = group,
   callback = function(args)
-    vim.lsp.buf.format({ bufnr = args.buf })
+    if #vim.lsp.get_clients({ bufnr = args.buf, method = "textDocument/formatting" }) > 0 then
+      vim.lsp.buf.format({ bufnr = args.buf })
+    end
   end,
 })
 
 
-vim.lsp.enable("lua_ls")
-vim.lsp.enable("badness")
-vim.lsp.enable("pyright")
-vim.lsp.enable("ruff")
-vim.lsp.enable("fortls")
-vim.lsp.enable("clangd")
+vim.lsp.enable({ "lua_ls", "badness", "basedpyright", "ruff", "fortls", "clangd" })

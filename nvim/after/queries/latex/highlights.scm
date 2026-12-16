@@ -100,27 +100,3 @@
    . (curly_group) @markup.heading)
  (#any-of? @markup.heading.cmd "\\usection" "\\usubsection" "\\usubsubsection")
  (#set! priority 110)) ; you can add more heading custom commands
-
-
-; TEST
-
-; ((math_environment
-;   begin: (begin) @name.mine.env.math
-;   end: (end) @name.mine.env.math)
-;  (#set! priority 200))
-
-; ([
-;    (begin name: (curly_group_text (text) @name.mine.env.math))
-;    (end name: (curly_group_text (text) @name.mine.env.math))
-;  ]
-;  (#any-of? @name.mine.env.math
-;    "equation" "equation*"
-;    "align" "align*"
-;    "alignat" "alignat*"
-;    "gather" "gather*"
-;    "multline" "multline*"
-;    "flalign" "flalign*"
-;    "eqnarray" "eqnarray*"
-;    "empheq"
-;    "cases" "dcases"
-;    "math" "displaymath"))

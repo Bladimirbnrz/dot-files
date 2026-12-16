@@ -1,16 +1,17 @@
 local o = vim.opt
 local g = vim.g
 
+g.loaded_netrw = 1
+g.loaded_netrwPlugin = 1
 o.number = true
 o.relativenumber = true
 o.showmode = false
 
-o.incsearch = true
 o.ignorecase = true
 o.smartcase = true
 
 o.shiftwidth = 2
-o.softtabstop = 2
+o.softtabstop = -1 -- always follow shiftwidth
 o.tabstop = 2
 o.expandtab = true
 o.smartindent = true
@@ -19,7 +20,10 @@ g.mapleader = " "
 g.maplocalleader = ","
 
 o.updatetime = 500
-o.title = true -----> nvim manages the buffer name, more in autocmds.lua
+o.title = true
+o.titlestring = "%t" -- only the file name
+
+o.splitright = true
 
 -- Python3 Provider
 g.python3_host_prog = "/usr/bin/python3"
@@ -45,12 +49,10 @@ vim.api.nvim_create_autocmd("FileType", {
   end
 })
 
-
-
-o.encoding = "utf-8"
 o.clipboard:append('unnamedplus')
 
 -- if you use nvim on WSL
+-- (needed: with WSLg nvim would pick xsel instead of win32yank)
 if vim.fn.has('wsl') == 1 then
   vim.g.clipboard = {
     name = 'win32yank-wsl',
@@ -65,8 +67,3 @@ if vim.fn.has('wsl') == 1 then
     cache_enabled = 0,
   }
 end
-
-return {
-  opts = o,
-  g = g,
-}

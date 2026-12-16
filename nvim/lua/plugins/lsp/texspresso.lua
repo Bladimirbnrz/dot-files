@@ -4,7 +4,6 @@ return {
   ft = "tex",
   config = function()
     -- Path to TeXpresso
-    local username = vim.uv.os_get_passwd().username
-    require('texpresso').texpresso_path = "/home/" .. username .. "/.texpresso/build/texpresso"
+    require('texpresso').texpresso_path = vim.fn.expand("~/.texpresso/build/texpresso")
   end,
 }

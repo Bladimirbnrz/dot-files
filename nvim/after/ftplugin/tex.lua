@@ -14,7 +14,7 @@ map('n', 'dse', '<Plug>(vimtex-env-delete)', { desc = 'Delete Surround Environme
 map('n', 'cse', '<Plug>(vimtex-env-change)', { desc = 'Change Surround Environment' })
 
 map('n', 'dsc', '<Plug>(vimtex-cmd-delete)', { desc = 'Delete Surround Command' })
-map('n', 'csc', '<Plug>(vimtex-cmd-chane)', { desc = 'Change Surround Command' })
+map('n', 'csc', '<Plug>(vimtex-cmd-change)', { desc = 'Change Surround Command' })
 
 map('n', 'dsd', '<Plug>(vimtex-delim-delete)', { desc = 'Delete Surround Delimiter' })
 map('n', 'tsd', '<Plug>(vimtex-delim-toggle-modifier)', { desc = 'Toggle Surround Delimiters' })
@@ -30,7 +30,7 @@ map({ 'n', 'o', 'x' }, ']]', '<Plug>(vimtex-]])', { desc = 'Jump to the begginng
 map({ 'n', 'o', 'x' }, '[[', '<Plug>(vimtex-[[)', { desc = 'Jump to the begginng of the current (sub)(sub)section' })
 
 
--- TeXpresso maps
+-- ToC
 map('n', '<localleader>lt', '<Plug>(vimtex-toc-open)', { desc = 'Open Table of Contents' })
 
 
@@ -38,9 +38,6 @@ map('n', '<localleader>lt', '<Plug>(vimtex-toc-open)', { desc = 'Open Table of C
 map('n', '<localleader>tx', '<cmd>TeXpresso %<CR>', { desc = 'Open TeXpresso on current file' })
 map('n', '<localleader>tc', '<cmd>TeXpressoClose<CR>', { desc = 'Close TeXpresso' })
 
--- Folding
--- vim.opt.foldmethod = "expr"
--- vim.opt.foldexpr = "vimtex#fold#level(v:lnum)"
 
 
 -- Highlighting Overrides
@@ -64,7 +61,7 @@ hl(0, "@module.latex", { link = "Type" })
 hl(0, "@label.latex", { link = "PreProc" })
 
 
-hl(0, "@markup.heading", { link = "PreProc" })
+hl(0, "@markup.heading.latex", { link = "PreProc" })
 hl(0, "@markup.heading.cmd", { link = "String" })
 
 hl(0, "@function.macro.latex", { link = "Number" })
@@ -77,6 +74,5 @@ hl(0, "@enum.item", { link = "Identifier" })
 hl(0, "@markup.arg.cmd", { link = "Number" })
 
 
-hl(0, "@punctuation.delimiter", { link = "Type" })
-hl(0, "@delim.mine.math", { link = "@punctuation.delimiter" })
--- hl(0, "@name.mine.env.math", { link = "@punctuation.brace.delimiter" })
+hl(0, "@punctuation.delimiter.latex", { link = "Type" })
+hl(0, "@delim.mine.math", { link = "@punctuation.delimiter.latex" })

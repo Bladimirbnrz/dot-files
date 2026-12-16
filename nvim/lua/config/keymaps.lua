@@ -1,10 +1,6 @@
 local map = vim.keymap.set
 
-local opts_temp = { noremap = true, silent = true }
-
-local function opts(desc)
-  return { silent = true, desc = desc }
-end
+local opts_temp = { silent = true }
 
 -- Basics
 map("n", "<leader>w", "<cmd>w<CR>", { silent = true, desc = "Save" })
@@ -17,19 +13,10 @@ map("n", "<leader>77", "<cmd>nohlsearch<CR>", { silent = true, desc = "Clear hig
 
 -- Commenter
 
-local comment = require("vim._comment")
-
-map({ 'n', 'x' }, '<leader>c', function()
-  return comment.operator()
-end, { expr = true, desc = 'Comment operator' })
-
-map('n', '<leader>cc', function()
-  return comment.operator() .. '_'
-end, { expr = true, desc = 'Comment toggle current line' })
-
-map('x', '<leader>cc', function()
-  return comment.operator()
-end, { expr = true, desc = 'Comment toggle (visual)' })
+-- remap = true because gc/gcc are built-in mappings, not commands
+map({ 'n', 'x' }, '<leader>c', 'gc', { remap = true, desc = 'Comment operator' })
+map('n', '<leader>cc', 'gcc', { remap = true, desc = 'Comment toggle current line' })
+map('x', '<leader>cc', 'gc', { remap = true, desc = 'Comment toggle (visual)' })
 
 
 -- Surround
@@ -56,40 +43,27 @@ map("n", "<C-k>", "<C-w>k", opts_temp)
 map("n", "<C-l>", "<C-w>l", opts_temp)
 
 
-local function OpenOilFloatHere()
+local function OpenOil(mode)
   if vim.bo.filetype == "oil" then
     return
   end
-
-  local oil = require("oil")
-  local cwd = vim.fn.expand("%:p:h")
-
-  oil.open_float(cwd)
-  Try_open_preview(6, 20)
-end
-
-
-local function GlobalOpenOil()
-  if vim.bo.filetype == "oil" then
-    return
-  end
-
-  local oil = require("oil")
-  local current_buf = vim.api.nvim_get_current_buf()
-  local current_file = vim.api.nvim_buf_get_name(current_buf)
-
-  if current_file and current_file ~= "" then
-    local dir = vim.fn.fnamemodify(current_file, ":h")
-    oil.open(dir)
+  if mode == "float" then
+    require("oil").open_float()
   else
-    oil.open()
+    require("oil").open()
   end
-  --try to open preview
-  Try_open_preview(6, 30)
+  Try_open_preview(6, 40)
 end
-
 -- Global keymap to open Oil in current buffer's directory
-map("n", "-", GlobalOpenOil, { desc = "Open Oil in current file's directory", silent = true })
+map("n", "-", OpenOil, { desc = "Open Oil in current file's directory", silent = true })
 
 -- Global keymap to open Oil in current buffer's directory in float mode
-map("n", "<leader>-", OpenOilFloatHere, { desc = "Open Oil in current file'directory in float mode", silent = true })
+map(
+  "n", "<leader>-",
+  function()
+    OpenOil("float")
+  end,
+  {
+    desc = "Open Oil in current file'directory in float mode",
+    silent = true
+  })

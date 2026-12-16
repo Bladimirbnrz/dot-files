@@ -4,7 +4,7 @@ return {
   ft = { "tex" },
   -- lazy = false,
   init = function()
-    vim.gvimtex_syntax_conceal_disable = 1
+    vim.g.vimtex_syntax_conceal_disable = 1
     vim.g.vimtex_view_forward_search_on_start = 0
     vim.g.vimtex_syntax_enabled = 0
     -- vim.g.vimtex_matchparen_enabled = 0

@@ -1,15 +1,13 @@
 return {
   "mason-org/mason.nvim",
-  -- opts = {},
   config = function()
     require("mason").setup()
     local mason_registry = require("mason-registry")
 
     local tools = {
       "ruff",
-      "pyright",
+      "basedpyright",
       "lua-language-server",
-      -- "texlab",
       "fortls",
     }
 

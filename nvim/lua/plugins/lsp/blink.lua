@@ -124,7 +124,7 @@ return {
             if ft == "tex" then
               for _, item in ipairs(items) do
                 if item.kind == kinds.Function then
-                  if item.detail then
+                  if item.detail and item.textEdit then
                     item.insertTextFormat = 2
                     item.textEdit.newText = expand_braces(item.detail)
                   end
@@ -245,7 +245,4 @@ return {
   },
 
   opts_extend = { "sources.default" },
-  config = function(_, opts)
-    require("blink-cmp").setup(opts)
-  end,
 }
