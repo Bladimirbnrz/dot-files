@@ -33,6 +33,8 @@ map({ 'n', 'o', 'x' }, '[[', '<Plug>(vimtex-[[)', { desc = 'Jump to the begginng
 -- ToC
 map('n', '<localleader>lt', '<Plug>(vimtex-toc-open)', { desc = 'Open Table of Contents' })
 
+-- Preview
+map('n', '<localleader>p', '<Plug>(vimtex-preview-toggle)', { desc = 'Toggle Preview' })
 
 -- TeXpresso maps
 map('n', '<localleader>tx', '<cmd>TeXpresso %<CR>', { desc = 'Open TeXpresso on current file' })
