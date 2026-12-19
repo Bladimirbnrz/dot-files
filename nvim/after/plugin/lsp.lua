@@ -39,4 +39,11 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 })
 
 
-vim.lsp.enable({ "lua_ls", "badness", "basedpyright", "ruff", "fortls", "clangd" })
+vim.lsp.enable({
+  "lua_ls",
+  "badness",
+  "basedpyright",
+  "ruff",
+  "fortls",
+  "clangd"
+})
