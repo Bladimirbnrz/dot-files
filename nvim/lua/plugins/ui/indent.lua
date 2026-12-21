@@ -5,7 +5,9 @@ return {
   config = function()
     require("indentmini").setup({
       char = "▏", -- You can use "▏", "╎", "┆", etc.
-      exclude = { "help", "lazy", "mason" },
+      -- "tex": scanning for the current indent block walks the whole file per key when most lines
+      -- have no indent (LaTeX), which made long documents lag
+      exclude = { "help", "lazy", "mason", "tex" },
       minlevel = 2,
     })
 
