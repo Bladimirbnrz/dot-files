@@ -2,7 +2,7 @@
 
 vim.api.nvim_create_autocmd('FileType', {
 
-  pattern = { "python", "c", "tex" }, -- langs you want to install automatically
+  pattern = { "python", "c" }, -- langs you want to install automatically
 
   callback = function(ev)
     local ts = require("nvim-treesitter")
