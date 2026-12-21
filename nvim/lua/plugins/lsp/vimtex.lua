@@ -6,8 +6,19 @@ return {
   init = function()
     vim.g.vimtex_syntax_conceal_disable = 1
     vim.g.vimtex_view_forward_search_on_start = 0
-    vim.g.vimtex_syntax_enabled = 0
+    vim.g.vimtex_syntax_enabled = 1
     -- vim.g.vimtex_matchparen_enabled = 0
+
+    -- Extra commands for the syntax. Their highlight links are in after/syntax/tex.lua
+    vim.g.vimtex_syntax_custom_cmds = {
+      -- Unnumbered sections (custom macros): highlighted like \section
+      { name = "usection", cmdre = [[usection>\*?]], hlgroup = "texCmdPart" },
+      { name = "usubsection", cmdre = [[usubsection>\*?]], hlgroup = "texCmdPart" },
+      { name = "usubsubsection", cmdre = [[usubsubsection>\*?]], hlgroup = "texCmdPart" },
+      -- Spacing commands: the length argument is highlighted as a number
+      { name = "vspace", cmdre = [[vspace>\*?]], argspell = 0 },
+      { name = "hspace", cmdre = [[hspace>\*?]], argspell = 0 },
+    }
 
     vim.g.vimtex_view_method = "general"
 
