@@ -41,40 +41,8 @@ map('n', '<localleader>tx', '<cmd>TeXpresso %<CR>', { desc = 'Open TeXpresso on 
 map('n', '<localleader>tc', '<cmd>TeXpressoClose<CR>', { desc = 'Close TeXpresso' })
 
 
-
--- Highlighting Overrides
-
-local hl = vim.api.nvim_set_hl
-
-local function hl_from(source, target, overrides)
-  local get_hl = vim.api.nvim_get_hl(0, { name = source, link = false })
-
-  for attr, value in pairs(overrides or {}) do
-    get_hl[attr] = (value == false) and nil or value
-  end
-  vim.api.nvim_set_hl(0, target, get_hl --[[@as vim.api.keyset.highlight]])
-end
-
-
-hl(0, "@markup.math.latex", { link = "Special" })
-hl(0, "@normal.text", { link = "Normal" })
-
-hl(0, "@module.latex", { link = "Type" })
-hl(0, "@label.latex", { link = "PreProc" })
-
-
-hl(0, "@markup.heading.latex", { link = "PreProc" })
-hl(0, "@markup.heading.cmd", { link = "String" })
-
-hl(0, "@function.macro.latex", { link = "Number" })
-hl(0, "@markup.is_not_cmd", { link = "Special" })
-hl_from("Statement", "@function.latex", { bold = false })
-
-
-hl(0, "@markup.textformat", { link = "Type" })
-hl(0, "@enum.item", { link = "Identifier" })
-hl(0, "@markup.arg.cmd", { link = "Number" })
-
-
-hl(0, "@punctuation.delimiter.latex", { link = "Type" })
-hl(0, "@delim.mine.math", { link = "@punctuation.delimiter.latex" })
+-- Matching delimiters
+-- Neovim's built-in matchparen and Vimtex's both ran on every keystroke, and both query the
+-- regex syntax. Vimtex's already matches (), [], {} and LaTeX delimiters (\left( \right), \{ \}),
+-- so an empty 'matchpairs' makes the built-in one skip tex buffers. (`%` is mapped to Vimtex above.)
+vim.opt_local.matchpairs = ""
