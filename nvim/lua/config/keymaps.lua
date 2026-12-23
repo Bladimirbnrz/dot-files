@@ -58,12 +58,12 @@ end
 map("n", "-", OpenOil, { desc = "Open Oil in current file's directory", silent = true })
 
 -- Global keymap to open Oil in current buffer's directory in float mode
-map(
-  "n", "<leader>-",
-  function()
-    OpenOil("float")
-  end,
-  {
-    desc = "Open Oil in current file'directory in float mode",
-    silent = true
-  })
+-- map(
+--   "n", "<leader>-",
+--   function()
+--     OpenOil("float")
+--   end,
+--   {
+--     desc = "Open Oil in current file'directory in float mode",
+--     silent = true
+--   })
