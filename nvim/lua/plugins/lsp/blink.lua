@@ -85,6 +85,7 @@ return {
           score_offset = 100
         },
         snippets = {
+          opts = { show_autosnippets = false }, -- they expand by themselves
           min_keyword_length = 2,
           score_offset = function()
             if vim.bo.filetype == "fortran" then
