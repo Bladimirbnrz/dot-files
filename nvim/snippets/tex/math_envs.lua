@@ -11,7 +11,7 @@ local function env(name, desc)
 end
 
 return {
-  txt("mil", "Math in line", fmta("$<>$<>", { i(1), i(0) })),
+  txt("mil", "Math in line", fmta("$ <> $<>", { i(1), i(0) })),
   txt("mib", "Math in block", fmta("\\[\n\t<>\n\\]\n<>", { i(1), i(0) })),
   env("equation", "Equation"),
   env("equation*", "Equation*"),
@@ -20,7 +20,7 @@ return {
 }, {
   -- Autosnippets (only outside math): mk -> $ $, md -> \[ \]
   s({ trig = "mk", desc = "Math in line (auto)", condition = tex.in_text },
-    fmta("$<>$<>", { i(1), i(0) })),
+    fmta("$ <> $<>", { i(1), i(0) })),
   s({ trig = "md", desc = "Math in block (auto)", condition = tex.in_text },
     fmta("\\[\n\t<>\n\\]\n<>", { i(1), i(0) })),
 }

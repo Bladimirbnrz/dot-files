@@ -24,7 +24,6 @@ local function add(snip) autosnippets[#autosnippets + 1] = snip end
 
 -- Fractions and powers ------------------------------------------------------
 add(a("ff", "Fraction", fmta("\\frac{<>}{<>}<>", { i(1), i(2), i(0) })))
-add(a("//", "Fraction", fmta("\\frac{<>}{<>}<>", { i(1), i(2), i(0) })))
 add(a("fdf", "dFraction", fmta("\\dfrac{<>}{<>}<>", { i(1), i(2), i(0) })))
 add(a("sp", "Superscript", fmta("^{<>}<>", { i(1), i(0) })))
 add(a("__", "Subscript", fmta("_{<>}<>", { i(1), i(0) })))
@@ -50,6 +49,7 @@ local greek = {
   q = "theta",
   k = "kappa",
   l = "lambda",
+  i = "iota",
   m = "mu",
   n = "nu",
   x = "xi",
