@@ -1,5 +1,5 @@
 -- ========= FileType TS-Highlighting =========--
-
+local M = {}
 vim.api.nvim_create_autocmd('FileType', {
 
   pattern = { "python", "c" }, -- langs you want to install automatically
@@ -51,7 +51,7 @@ vim.api.nvim_create_autocmd("InsertLeave", {
 --========= Auto open Oil-Preview on start =========--
 
 -- Auxiliar function to try to open Oil-Preview several times silently
-function Try_open_preview(max_retries, delay_ms)
+function M.Try_open_preview(max_retries, delay_ms)
   max_retries = max_retries or 5
   delay_ms = delay_ms or 50
 
@@ -93,8 +93,10 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
     then
       -- Will try opening preview six times every 80 ms
       -- You can modify the number of attpemps or the interval between them if it does not working
-      Try_open_preview(6, 80)
+      M.Try_open_preview(6, 80)
       vim.env.NVIM_OIL_PREVIEW = nil
     end
   end,
 })
+
+return M

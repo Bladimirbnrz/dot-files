@@ -42,7 +42,7 @@ map("n", "<C-j>", "<C-w>j", opts_temp)
 map("n", "<C-k>", "<C-w>k", opts_temp)
 map("n", "<C-l>", "<C-w>l", opts_temp)
 
-
+local oil = require("config.autocmds")
 local function OpenOil(mode)
   if vim.bo.filetype == "oil" then
     return
@@ -52,7 +52,7 @@ local function OpenOil(mode)
   else
     require("oil").open()
   end
-  Try_open_preview(6, 40)
+  oil.Try_open_preview(6, 40)
 end
 -- Global keymap to open Oil in current buffer's directory
 map("n", "-", OpenOil, { desc = "Open Oil in current file's directory", silent = true })
