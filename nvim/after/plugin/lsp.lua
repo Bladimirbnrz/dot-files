@@ -38,12 +38,6 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   end,
 })
 
-local function no_format(client)
-  client.server_capabilities.documentFormattingProvider = false
-  client.server_capabilities.documentRangeFormattingProvider = false
-end
-
-vim.lsp.config("badness", { on_init = no_format })
 vim.lsp.enable({
   "lua_ls",
   "badness",
