@@ -1,7 +1,15 @@
+-- tift is a fast LaTeX formater written in Rust
+-- install with
+-- cargo install tift --locked --registry crates-io
+
+-- in ~/.config/tift/tift.toml
+-- [wrap]
+-- mode = "rewrap"
+-- columns = 90
+--
+-- [math]
+-- wrap = "break"
 local function format(buf, path)
-  -- tift is a fast LaTeX formater written in Rust
-  -- install with
-  -- cargo install tift --locked --registry crates-io
   if vim.fn.executable("tift") == 0 then return end
 
   local input = table.concat(vim.api.nvim_buf_get_lines(buf, 0, -1, false), "\n") .. "\n"
