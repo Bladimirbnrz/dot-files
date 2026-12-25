@@ -74,10 +74,17 @@ local greek = {
   ve = "varepsilon",
   vf = "varphi",
 }
+-- Allos ',q' immediately after a command (\sin,q), but not after x, y.
+local greek_ok = make_condition(function(line_to_cursor, trigger)
+  local before = line_to_cursor:sub(1, - #trigger - 1)
+  if before:match("\\%a+$") then return true end -- \sin,q
+  return not before:match("[%w_\\]$")            -- ni x,y ni \,q
+end)
 
 local greek_cmds = {}
 for key, name in pairs(greek) do
-  add(a(";" .. key, "\\" .. name, t("\\" .. name)))
+  add(a("," .. key, "\\" .. name, t("\\" .. name),
+    { wordTrig = false, condition = tex.in_math * greek_ok }))
   greek_cmds["\\" .. name] = true
 end
 
