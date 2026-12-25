@@ -20,6 +20,6 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
   { import = "plugins.ui" },
   { import = "plugins.tools" },
-  { import = "plugins.lsp" },
+  { import = "plugins.completion" },
   ui = { border = "single" },
 })
