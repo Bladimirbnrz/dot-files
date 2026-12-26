@@ -18,18 +18,23 @@ local function expand_braces(str)
   return count > 0 and result .. "$0" or result
 end
 
--- Is the cursor inside the braces of a citation or reference command?
--- There, only Vimtex gives suggestions; everywhere else, only the LSP does (no duplicates).
-local function in_cite_or_ref()
-  if vim.bo.filetype ~= "tex" then
-    return false
+-- LaTeX command whose braces contain the cursor: \cite[p. 3]{key| -> "cite"
+local function current_cmd()
+  -- in the cmdline (e.g. searching with /) the cursor position is not where the user types
+  if vim.bo.filetype ~= "tex" or vim.api.nvim_get_mode().mode == "c" then
+    return nil
   end
 
   local col = vim.api.nvim_win_get_cursor(0)[2]
-  -- without the optional arguments: \cite[p. 3]{key -> \cite{key
+  -- without the optional arguments
   local before_cursor = vim.api.nvim_get_current_line():sub(1, col):gsub("%b[]", "")
-  local cmd = before_cursor:match("\\(%a+)%*?%s*{[^{}]*$")
+  return before_cursor:match("\\(%a+)%*?%s*{[^{}]*$")
+end
 
+-- Citations and references: only Vimtex gives suggestions there, and nowhere else.
+-- This avoids duplicates with the LSP.
+local function in_cite_or_ref()
+  local cmd = current_cmd()
   if not cmd or cmd == "hyperref" then
     return false
   end
@@ -96,6 +101,11 @@ return {
           },
           snippets = {
             opts = { show_autosnippets = false }, -- they expand by themselves
+            -- they would be nested: \begin{\begin{equation}...
+            should_show_items = function()
+              local cmd = current_cmd()
+              return cmd ~= "begin" and cmd ~= "end" and not in_cite_or_ref()
+            end,
             min_keyword_length = 2,
             score_offset = function()
               return vim.bo.filetype == "fortran" and 40 or 30
